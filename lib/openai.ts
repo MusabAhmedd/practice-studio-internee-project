@@ -51,14 +51,26 @@ const evaluationSchema: Schema = {
     scores: {
       type: SchemaType.OBJECT,
       properties: scoreProperties,
-      required: ["correctness", "depth", "clarity", "structure", "relevance"] as string[],
+      required: [
+        "correctness",
+        "depth",
+        "clarity",
+        "structure",
+        "relevance",
+      ] as string[],
     },
     strengths: arrSchema(strSchema()),
     weaknesses: arrSchema(strSchema()),
     idealOutline: arrSchema(strSchema()),
     tip: strSchema(),
   },
-  required: ["scores", "strengths", "weaknesses", "idealOutline", "tip"] as string[],
+  required: [
+    "scores",
+    "strengths",
+    "weaknesses",
+    "idealOutline",
+    "tip",
+  ] as string[],
 };
 
 const followUpSchema: Schema = {
@@ -86,8 +98,10 @@ export async function evaluateAnswer(
   if (role) contextParts.push(`Role: ${role}`);
   if (seniority) contextParts.push(`Seniority: ${seniority}`);
   if (type) contextParts.push(`Interview type: ${type}`);
-  if (jdText) contextParts.push(`Job description context: ${jdText.slice(0, 2000)}`);
-  const context = contextParts.length > 0 ? `\n\nContext:\n${contextParts.join("\n")}` : "";
+  if (jdText)
+    contextParts.push(`Job description context: ${jdText.slice(0, 2000)}`);
+  const context =
+    contextParts.length > 0 ? `\n\nContext:\n${contextParts.join("\n")}` : "";
 
   const model = getGenAI().getGenerativeModel({
     model: GEMINI_CHAT_MODEL,

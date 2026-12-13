@@ -9,8 +9,8 @@ import {
 } from "firebase/auth";
 import { useState, type FormEvent } from "react";
 import { firebaseClient } from "@/lib/firebase-client";
-import { Header, Footer } from "../ui";
-import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
+import { Header, Footer, Ribbon } from "../ui";
+import { ArrowLeft, Eye, EyeOff, ShieldCheck } from "lucide-react";
 
 export default function Login() {
   const router = useRouter();
@@ -19,6 +19,7 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [register, setRegister] = useState(false);
+  const [show, setShow] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
@@ -34,7 +35,7 @@ export default function Login() {
         err instanceof Error &&
           err.message.startsWith("Firebase is not configured")
           ? err.message
-          : "Sign-in failed. Check your details or Firebase authentication settings.",
+          : "Sign-in failed. Check your email and password, or the Firebase authentication settings.",
       );
     } finally {
       setBusy(false);
@@ -54,107 +55,135 @@ export default function Login() {
       setBusy(false);
     }
   }
+  function mode(next: boolean) {
+    setRegister(next);
+    setError("");
+  }
   return (
     <>
       <Header />
-      <main className="auth-layout">
-        <div className="auth-copy">
-          <Link href="/" className="back">
-            <ArrowLeft size={14} aria-hidden="true" /> Back to home
-          </Link>
-          <div className="eyebrow" style={{ marginTop: 42 }}>
-            <span className="eyebrow-dot" /> YOUR PRACTICE SPACE
-          </div>
-          <h1>
-            Good preparation
-            <br />
-            is a <span style={{ color: "var(--purple)" }}>practice.</span>
-          </h1>
-          <p>
-            A little reflection goes a long way. Sign in to save your setup and
-            keep your preparation in one place.
-          </p>
-          <div className="status-box">
-            <strong>Work in progress</strong>
-            <p>
-              Setup has been tested locally. A simulated interview demo is
-              available locally; live provider integrations remain untested.
+      <main className="auth">
+        <div className="auth-side">
+          <div>
+            <Link href="/" className="back">
+              <ArrowLeft size={15} aria-hidden="true" /> Back to home
+            </Link>
+            <h1 className="display">Good preparation is practice.</h1>
+            <p className="lead">
+              A little reflection goes a long way. Sign in to save your setup
+              and keep your preparation in one place.
             </p>
           </div>
-          <p className="disclaimer">
-            <ShieldCheck size={16} aria-hidden="true" /> Made for practice, not
-            hiring decisions.
-          </p>
-        </div>
-        <section className="panel auth-panel" aria-labelledby="auth-title">
-          <div className="eyebrow">
-            <span className="eyebrow-dot" /> WELCOME
+          <Ribbon count={90} />
+          <div className="work-note">
+            <b>Work in progress</b>
+            Setup has been tested locally. A simulated interview demo is
+            available locally; live provider integrations remain untested.
           </div>
-          <h2 id="auth-title" style={{ marginTop: 12 }}>
-            {register ? "Create your account" : "Welcome back"}
-          </h2>
-          <p className="panel-intro">
-            {register
-              ? "Start by creating your practice account."
-              : "Sign in to continue your preparation."}
-          </p>
-          <form onSubmit={submit}>
-            <label className="form-label">
-              Email
-              <input
-                className="field"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </label>
-            <label className="form-label">
-              Password
-              <input
-                className="field"
-                type="password"
-                minLength={6}
-                required
-                autoComplete={register ? "new-password" : "current-password"}
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </label>
-            {error && (
-              <p role="alert" className="alert">
-                {error}
-              </p>
-            )}
-            <button className="button full-button" disabled={busy}>
-              {busy ? "Please wait…" : register ? "Create account" : "Sign in"}{" "}
-              <ArrowRight size={15} aria-hidden="true" />
+        </div>
+        <section className="auth-form" aria-labelledby="auth-title">
+          <div className="auth-card">
+            <div className="tabs" role="tablist" aria-label="Account">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!register}
+                className="tab"
+                onClick={() => mode(false)}
+              >
+                Sign in
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={register}
+                className="tab"
+                onClick={() => mode(true)}
+              >
+                Create account
+              </button>
+            </div>
+            <h2 id="auth-title">
+              {register ? "Create your account" : "Welcome back"}
+            </h2>
+            <p className="panel-intro">
+              {register
+                ? "Start by creating your practice account."
+                : "Sign in to continue your preparation."}
+            </p>
+            <form onSubmit={submit}>
+              <label className="form-label">
+                Email
+                <input
+                  className="field"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </label>
+              <div className="form-label">
+                <label htmlFor="pw">Password</label>
+                <div className="pw">
+                  <input
+                    id="pw"
+                    className="field"
+                    type={show ? "text" : "password"}
+                    minLength={6}
+                    required
+                    autoComplete={
+                      register ? "new-password" : "current-password"
+                    }
+                    placeholder={
+                      register ? "At least 6 characters" : "Enter your password"
+                    }
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="pw-toggle"
+                    aria-label={show ? "Hide password" : "Show password"}
+                    aria-pressed={show}
+                    onClick={() => setShow(!show)}
+                  >
+                    {show ? (
+                      <EyeOff size={18} aria-hidden="true" />
+                    ) : (
+                      <Eye size={18} aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
+              </div>
+              {error && (
+                <p role="alert" className="alert">
+                  {error}
+                </p>
+              )}
+              <button className="btn btn-cobalt btn-block" disabled={busy}>
+                {busy
+                  ? "Please wait…"
+                  : register
+                    ? "Create account"
+                    : "Sign in"}
+              </button>
+            </form>
+            <div className="or">or</div>
+            <button
+              type="button"
+              className="btn btn-line btn-block"
+              disabled={busy}
+              onClick={googleLogin}
+            >
+              Continue with Google
             </button>
-          </form>
-          <div className="or">OR</div>
-          <button
-            type="button"
-            className="button button-secondary full-button"
-            disabled={busy}
-            onClick={googleLogin}
-          >
-            Continue with Google
-          </button>
-          <button
-            type="button"
-            className="switch-auth"
-            onClick={() => {
-              setRegister(!register);
-              setError("");
-            }}
-          >
-            {register
-              ? "Already have an account? Sign in"
-              : "Need an account? Register"}
-          </button>
+            <p className="auth-foot">
+              <ShieldCheck size={16} aria-hidden="true" />
+              Made for practice, not hiring decisions.
+            </p>
+          </div>
         </section>
       </main>
       <Footer />

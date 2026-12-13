@@ -1,9 +1,24 @@
 "use client";
 import Link from "next/link";
-import { use, useEffect, useState, type FormEvent } from "react";
+import {
+  ArrowLeft,
+  ChevronDown,
+  Clock,
+  Lightbulb,
+  Maximize2,
+  Minimize2,
+  SkipForward,
+} from "lucide-react";
+import {
+  use,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { firebaseClient } from "@/lib/firebase-client";
-import { Header, Footer } from "@/app/ui";
 import type { Question } from "@/lib/engine";
 import type { Evaluation } from "@/lib/schemas";
 import { VoiceInput } from "./voice";
@@ -47,6 +62,7 @@ export default function Interview({
   const [hint, setHint] = useState(false);
   const [focus, setFocus] = useState(false);
   const [now, setNow] = useState(0);
+  const field = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
@@ -85,6 +101,28 @@ export default function Interview({
       });
     }
   }, [sessionId]);
+  const [count, setCount] = useState(3);
+  const [go, setGo] = useState(false);
+  useEffect(() => {
+    if (go || !session || session.turnCount > 0 || session.status !== "active")
+      return;
+    const t = setInterval(() => {
+      setCount((c) => {
+        if (c <= 1) {
+          setGo(true);
+          return 0;
+        }
+        return c - 1;
+      });
+    }, 1000);
+    return () => clearInterval(t);
+  }, [go, session]);
+  const counting =
+    !go && !!session && session.turnCount === 0 && session.status === "active";
+  const currentText = session?.currentQuestion?.text;
+  useEffect(() => {
+    if (!counting && currentText) field.current?.focus({ preventScroll: true });
+  }, [counting, currentText]);
   async function submitAnswer(text: string, skipped = false) {
     if (!user || !session) return;
     if (!skipped && !text.trim()) return;
@@ -141,6 +179,17 @@ export default function Interview({
   function handleSkip() {
     void submitAnswer("", true);
   }
+  function onKey(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (
+      e.key === "Enter" &&
+      (e.metaKey || e.ctrlKey) &&
+      !busy &&
+      answer.trim()
+    ) {
+      e.preventDefault();
+      void submitAnswer(answer);
+    }
+  }
   const remaining =
     session && now
       ? Math.max(
@@ -154,16 +203,81 @@ export default function Interview({
   const isActive = session?.status === "active";
   const isComplete =
     session?.status === "completed" || session?.status === "done";
+  const lowTime = isActive && remaining < 60;
+
+  const topBar = (
+    <div className="room-top">
+      <div className="room-id">
+        <Link className="back" href="/setup" aria-label="Back to setup">
+          <ArrowLeft size={16} aria-hidden="true" />{" "}
+          <span className="hide-sm">Setup</span>
+        </Link>
+        {session && (
+          <>
+            <strong>{session.role}</strong>
+            <span className="tag">{session.type}</span>
+            {session.demo && <span className="tag sfx">Sample demo</span>}
+          </>
+        )}
+      </div>
+      {session && (
+        <div className="room-tools">
+          <div
+            className={`timer ${lowTime ? "low" : ""}`}
+            role="timer"
+            aria-label="Time remaining"
+          >
+            <Clock size={16} aria-hidden="true" />
+            {Math.floor(remaining / 60)}:
+            {String(remaining % 60).padStart(2, "0")}
+          </div>
+          <button
+            className="icon-btn"
+            onClick={() => setFocus(!focus)}
+            aria-pressed={focus}
+          >
+            {focus ? (
+              <Minimize2 size={15} aria-hidden="true" />
+            ) : (
+              <Maximize2 size={15} aria-hidden="true" />
+            )}
+            <span>{focus ? "Exit focus" : "Focus mode"}</span>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+
   return (
-    <>
-      {!focus && <Header />}
-      <main className="screen">
+    <div className="room">
+      {counting && (
+        <button
+          className="countdown"
+          aria-label="Get ready. Tap to skip the countdown"
+          onClick={() => setGo(true)}
+        >
+          <p className="cd-title">
+            Take a breath. Your first question is next.
+          </p>
+          <div className="cd-num display" key={count} aria-live="polite">
+            {count || "Go"}
+          </div>
+          <p className="cd-tip">
+            Answer out loud or in writing. Use a real example. Tap anywhere to
+            skip.
+          </p>
+        </button>
+      )}
+      {topBar}
+      <main className="room-body">
         {loading ? (
-          <p aria-live="polite">Loading your session…</p>
+          <p className="room-msg" aria-live="polite">
+            Loading your session…
+          </p>
         ) : !user ? (
-          <p>
+          <p className="room-msg">
             Please{" "}
-            <Link className="text-link" href="/login">
+            <Link className="text-link underline" href="/login">
               sign in
             </Link>{" "}
             to continue.
@@ -175,155 +289,115 @@ export default function Interview({
         ) : (
           <>
             <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                gap: 12,
-                flexWrap: "wrap",
-              }}
+              className="segs"
+              role="progressbar"
+              aria-label="Interview progress"
+              aria-valuemin={0}
+              aria-valuemax={session.targetCount}
+              aria-valuenow={session.turnCount}
             >
-              <Link className="back" href="/setup">
-                ← Setup
-              </Link>
-              <button className="text-link" onClick={() => setFocus(!focus)}>
-                {focus ? "Exit focus mode" : "Focus mode"}
-              </button>
+              {Array.from({ length: session.targetCount }).map((_, i) => (
+                <span
+                  key={i}
+                  className={
+                    i < session.turnCount
+                      ? "done"
+                      : i === session.turnCount && isActive
+                        ? "now"
+                        : ""
+                  }
+                />
+              ))}
             </div>
-            <div className="screen-heading">
-              <div className="eyebrow">
-                <span className="eyebrow-dot" />
-                {session.demo
-                  ? "SAMPLE DEMO · SIMULATED FEEDBACK"
-                  : "PRACTICE SESSION"}
-              </div>
-              <h1>Practice room.</h1>
-              <p>
-                {session.role} · {session.type} ·{" "}
-                {isActive
-                  ? `Question ${session.turnCount + 1} of ${session.targetCount}`
-                  : "Session complete"}{" "}
-                · {Math.floor(remaining / 60)}:
-                {String(remaining % 60).padStart(2, "0")} remaining
-              </p>
-            </div>
-            <div className="setup-grid">
-              <section className="panel" aria-label="Interview conversation">
-                <div
-                  className="progress"
-                  aria-label={`Completed ${session.turnCount} of ${session.targetCount} questions`}
-                >
-                  <span
-                    style={{
-                      width: `${(session.turnCount / session.targetCount) * 100}%`,
-                    }}
-                  />
-                </div>
-                {turns.map((t, i) => (
-                  <article
-                    key={i}
-                    className="saved-item"
-                    style={{ marginBottom: 14 }}
-                  >
-                    <p className="eyebrow">
-                      QUESTION {i + 1}{" "}
-                      {t.answer.skipped && (
-                        <span
-                          style={{
-                            color: "var(--muted)",
-                            fontSize: 12,
-                            fontWeight: "normal",
-                          }}
-                        >
-                          (skipped)
-                        </span>
-                      )}
-                    </p>
-                    <p style={{ fontSize: 14, color: "var(--ink)" }}>
-                      {t.question.text}
-                    </p>
-                    <p>
-                      <strong>Your answer:</strong>{" "}
-                      {t.answer.skipped ? (
-                        <em style={{ color: "var(--muted)" }}>
-                          Question skipped
-                        </em>
-                      ) : (
-                        t.answer.text
-                      )}
-                    </p>
-                    <p>
-                      <strong>
-                        {session.demo ? "SAMPLE feedback" : "Feedback"}:
-                      </strong>{" "}
-                      {t.evaluation.tip}
-                    </p>
-                  </article>
-                ))}
+            <div className={`room-grid ${focus ? "focus" : ""}`}>
+              <section aria-label="Interview conversation">
                 {session.currentQuestion && isActive ? (
                   <>
-                    <div className="eyebrow">
-                      YOUR INTERVIEWER · {session.currentQuestion.topic}
+                    <div className="q-meta">
+                      <span className="tag">
+                        {session.currentQuestion.topic}
+                      </span>
+                      <span>
+                        Question {session.turnCount + 1} of{" "}
+                        {session.targetCount}
+                      </span>
                     </div>
-                    <h2 style={{ margin: "16px 0 24px", lineHeight: 1.5 }}>
+                    <h1 className="q-text" key={session.currentQuestion.text}>
                       {session.currentQuestion.text}
-                    </h2>
+                    </h1>
                     <form onSubmit={submit}>
-                      <label className="form-label">
-                        Your answer
+                      <div className="composer">
+                        <label className="sr-only" htmlFor="answer">
+                          Your answer
+                        </label>
                         <textarea
+                          id="answer"
+                          ref={field}
                           className="field"
                           rows={6}
                           maxLength={5000}
                           required={!busy}
                           value={answer}
                           onChange={(e) => setAnswer(e.target.value)}
-                          placeholder="Take your time. Write your response here…"
+                          onKeyDown={onKey}
+                          placeholder="Take your time. Write your response here, or record it below…"
                           disabled={busy}
                         />
-                      </label>
-                      <p className="form-hint">
-                        {answer.length} / 5,000 characters
+                        <div className="composer-mid">
+                          <VoiceInput
+                            user={user}
+                            disabled={busy}
+                            onTranscript={(text, duration) => {
+                              setAnswer(text);
+                              setAnswerMode("voice");
+                              setVoiceDuration(duration);
+                            }}
+                          />
+                          <span className="counter">
+                            {answer.length.toLocaleString()} / 5,000
+                          </span>
+                        </div>
+                        <div className="composer-actions">
+                          <button
+                            className="btn btn-sm btn-line"
+                            type="button"
+                            aria-expanded={hint}
+                            onClick={() => setHint(!hint)}
+                            disabled={busy}
+                          >
+                            <Lightbulb size={15} aria-hidden="true" />{" "}
+                            {hint ? "Hide hint" : "Show hint"}
+                          </button>
+                          <button
+                            className="btn btn-sm btn-line"
+                            type="button"
+                            disabled={busy}
+                            onClick={handleSkip}
+                          >
+                            <SkipForward size={15} aria-hidden="true" /> Skip
+                            question
+                          </button>
+                          <button
+                            className="btn btn-cobalt submit"
+                            disabled={busy || !answer.trim()}
+                          >
+                            {busy ? "Evaluating…" : "Submit answer"}
+                          </button>
+                        </div>
+                      </div>
+                      <p
+                        className="form-hint hide-sm"
+                        style={{ color: "var(--on-blue-soft)" }}
+                      >
+                        Press Ctrl or Cmd + Enter to submit.
                       </p>
-                      <VoiceInput
-                        user={user}
-                        disabled={busy}
-                        onTranscript={(text, duration) => {
-                          setAnswer(text);
-                          setAnswerMode("voice");
-                          setVoiceDuration(duration);
-                        }}
-                      />
                       {error && (
                         <p role="alert" className="alert">
                           {error}
                         </p>
                       )}
-                      <div className="form-footer">
-                        <button
-                          className="button button-secondary"
-                          type="button"
-                          onClick={() => setHint(!hint)}
-                          disabled={busy}
-                        >
-                          {hint ? "Hide hint" : "Show hint"}
-                        </button>
-                        <button
-                          className="button button-secondary"
-                          type="button"
-                          disabled={busy}
-                          onClick={handleSkip}
-                        >
-                          Skip
-                        </button>
-                        <button
-                          className="button"
-                          disabled={busy || !answer.trim()}
-                        >
-                          {busy ? "Evaluating…" : "Submit answer"}
-                        </button>
-                      </div>
                       {hint && (
-                        <p className="status-box" role="status">
+                        <p className="hint" role="status">
                           Think about the topic{" "}
                           <strong>{session.currentQuestion.topic}</strong> and
                           use a specific example.
@@ -332,51 +406,109 @@ export default function Interview({
                     </form>
                   </>
                 ) : isComplete ? (
-                  <div className="status-box">
-                    <strong>Session complete</strong>
+                  <div className="finish">
+                    <h2 className="display">Session complete</h2>
                     <p>
                       Your answers are saved. Review a practice report with your
                       answers and feedback.
                     </p>
-                    <Link
-                      className="button"
-                      style={{ marginTop: 15 }}
-                      href={`/report/${sessionId}`}
-                    >
+                    <Link className="btn btn-ink" href={`/report/${sessionId}`}>
                       View report
                     </Link>
                   </div>
                 ) : (
-                  <div className="status-box">
-                    <strong>Session {session.status}</strong>
+                  <div className="finish">
+                    <h2 className="display">Session {session.status}</h2>
                     <p>This session is no longer active.</p>
+                    <Link className="btn btn-ink" href="/setup">
+                      Back to setup
+                    </Link>
                   </div>
                 )}
               </section>
-              <aside className="panel">
-                <h2>Make room to think</h2>
-                <p className="aside-copy">
-                  Use the timer as a guide, not a deadline to rush against. You
-                  can request a hint or skip a question.
-                </p>
-                <div className="status-box">
-                  <strong>Practice only</strong>
-                  <p>
+              {!focus && (
+                <aside className="room-side" aria-label="Session notes">
+                  <div className="side-block">
+                    <h2>
+                      {turns.length ? "Session log" : "Make room to think"}
+                    </h2>
+                    {turns.length === 0 ? (
+                      <ul className="tips">
+                        <li>
+                          Use the timer as a guide, not a deadline to rush
+                          against.
+                        </li>
+                        <li>
+                          Say the answer out loud first, then write it down if
+                          you prefer.
+                        </li>
+                        <li>
+                          Pick one real example and walk through what you did
+                          and why.
+                        </li>
+                      </ul>
+                    ) : (
+                      <div className="log">
+                        {[...turns].reverse().map((t, ri) => {
+                          const i = turns.length - 1 - ri;
+                          return (
+                            <details key={i} open={ri === 0}>
+                              <summary>
+                                <span
+                                  className={`qn ${t.answer.skipped ? "skip" : ""}`}
+                                >
+                                  {i + 1}
+                                </span>
+                                <span className="qt">{t.question.text}</span>
+                                <ChevronDown size={16} aria-hidden="true" />
+                              </summary>
+                              <div className="log-body">
+                                <div>
+                                  <span className="lbl">Question</span>
+                                  {t.question.text}
+                                </div>
+                                <div>
+                                  <span className="lbl">
+                                    Your answer
+                                    {t.answer.mode === "voice"
+                                      ? ", by voice"
+                                      : ""}
+                                  </span>
+                                  {t.answer.skipped ? (
+                                    <em>Skipped</em>
+                                  ) : (
+                                    t.answer.text
+                                  )}
+                                </div>
+                                <div className="fb">
+                                  <span className="lbl">
+                                    {session.demo
+                                      ? "Sample feedback"
+                                      : "Feedback"}
+                                  </span>
+                                  {t.evaluation.tip}
+                                </div>
+                              </div>
+                            </details>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                  <p className="practice-note">
+                    <b>Practice only.</b>{" "}
                     {session.demo
                       ? "SAMPLE demo scores are simulated from answer length and do not evaluate your response."
-                      : "Feedback is for practice, not a hiring decision."}
+                      : "Feedback is for practice, not a hiring decision."}{" "}
+                    Streaming responses are not yet implemented. Voice
+                    transcription requires a configured provider.
                   </p>
-                </div>
-                <p className="aside-copy">
-                  Streaming responses are not yet implemented. Voice
-                  transcription requires a configured provider.
-                </p>
-              </aside>
+                </aside>
+              )}
             </div>
           </>
         )}
       </main>
-      {!focus && <Footer />}
-    </>
+    </div>
   );
 }
