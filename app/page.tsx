@@ -1,13 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  AudioLines,
-  Check,
-  MessageCircle,
-  Sparkles,
-  ShieldCheck,
-  UserRound,
-} from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Header, Footer } from "./ui";
 
 export default function Home() {
@@ -58,7 +50,7 @@ export default function Home() {
             <div className="ps-feature-grid">
               <article className="ps-card">
                 <div className="ps-icon">
-                  <Sparkles size={18} aria-hidden="true" />
+                  <ArrowRight size={18} aria-hidden="true" />
                 </div>
                 <h3 className="ps-card-title">Make it yours</h3>
                 <p className="ps-card-desc">
@@ -68,7 +60,7 @@ export default function Home() {
               </article>
               <article className="ps-card">
                 <div className="ps-icon">
-                  <MessageCircle size={18} aria-hidden="true" />
+                  <ArrowRight size={18} aria-hidden="true" />
                 </div>
                 <h3 className="ps-card-title">Think out loud</h3>
                 <p className="ps-card-desc">
@@ -78,7 +70,7 @@ export default function Home() {
               </article>
               <article className="ps-card">
                 <div className="ps-icon">
-                  <Check size={18} aria-hidden="true" />
+                  <ArrowRight size={18} aria-hidden="true" />
                 </div>
                 <h3 className="ps-card-title">Keep improving</h3>
                 <p className="ps-card-desc">
@@ -86,58 +78,6 @@ export default function Home() {
                   gaps, and decide what to practice next.
                 </p>
               </article>
-            </div>
-          </section>
-
-          <section className="ps-preview-section">
-            <div className="ps-preview-wrap">
-              <div className="ps-preview-card">
-                <div className="ps-preview-top">
-                  <div>
-                    <strong>Practice room</strong>
-                    <small>Generative AI Engineer · Technical</small>
-                  </div>
-                  <span className="ps-live-tag">SAMPLE PREVIEW</span>
-                </div>
-                <div className="ps-preview-body">
-                  <div className="ps-preview-meta">
-                    <span>Question 2 of 6</span>
-                    <span>Illustration only</span>
-                  </div>
-                  <div className="ps-progress-track">
-                    <span className="ps-progress-fill" />
-                  </div>
-                  <div className="ps-chat-line">
-                    <span className="ps-avatar ps-avatar-bot">
-                      <AudioLines size={16} aria-hidden="true" />
-                    </span>
-                    <div className="ps-chat-content">
-                      <p className="ps-chat-title">INTERVIEWER</p>
-                      <div className="ps-bubble ps-bubble-bot">
-                        How would you evaluate whether a retrieval-augmented
-                        generation system is producing useful answers?
-                      </div>
-                    </div>
-                  </div>
-                  <div className="ps-chat-line ps-chat-gap">
-                    <span className="ps-avatar ps-avatar-user">
-                      <UserRound size={16} aria-hidden="true" />
-                    </span>
-                    <div className="ps-chat-content">
-                      <p className="ps-chat-title">YOUR RESPONSE</p>
-                      <div className="ps-bubble ps-bubble-user">
-                        I’d start by separating retrieval quality from answer
-                        quality, then build a small set of representative
-                        questions…
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="ps-sample-note">
-                  SAMPLE · Illustrative conversation, not a live or saved
-                  interview.
-                </div>
-              </div>
             </div>
           </section>
         </div>

@@ -42,14 +42,9 @@ export function Nav() {
           </Link>
         </>
       ) : (
-        <>
-          <Link className="nav-link" href="/login">
-            Sign in
-          </Link>
-          <Link className="nav-pill" href="/setup">
-            Get started <ArrowUpRight size={14} aria-hidden="true" />
-          </Link>
-        </>
+        <Link className="nav-pill" href="/setup">
+          Get started <ArrowUpRight size={14} aria-hidden="true" />
+        </Link>
       )}
     </nav>
   );
