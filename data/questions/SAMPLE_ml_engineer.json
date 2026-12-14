@@ -21,6 +21,48 @@
     "type": "technical"
   },
   {
+    "id": "SAMPLE-ml_engineer-data-4",
+    "text": "What is stratified sampling and when is it needed?",
+    "topic": "data",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-data-5",
+    "text": "How would you handle class imbalance in a dataset?",
+    "topic": "data",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-data-6",
+    "text": "How do you detect outliers and decide whether to remove them?",
+    "topic": "data",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-data-7",
+    "text": "What is feature store and why is it useful in ML pipelines?",
+    "topic": "data",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-data-8",
+    "text": "How would you version and track datasets for reproducibility?",
+    "topic": "data",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-data-9",
+    "text": "How would you design a data pipeline for real-time model training?",
+    "topic": "data",
+    "difficulty": 5,
+    "type": "technical"
+  },
+  {
     "id": "SAMPLE-ml_engineer-modeling-1",
     "text": "Explain overfitting and one way to reduce it.",
     "topic": "modeling",
@@ -37,6 +79,48 @@
   {
     "id": "SAMPLE-ml_engineer-modeling-3",
     "text": "How would you investigate underperformance across subpopulations?",
+    "topic": "modeling",
+    "difficulty": 5,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-modeling-4",
+    "text": "What is bias-variance tradeoff?",
+    "topic": "modeling",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-modeling-5",
+    "text": "How do regularization techniques (L1, L2) prevent overfitting?",
+    "topic": "modeling",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-modeling-6",
+    "text": "When would you use a neural network versus a gradient boosted tree?",
+    "topic": "modeling",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-modeling-7",
+    "text": "How would you tune hyperparameters for a model?",
+    "topic": "modeling",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-modeling-8",
+    "text": "What is cross-validation and why is it important?",
+    "topic": "modeling",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-modeling-9",
+    "text": "How would you handle concept drift in a production model?",
     "topic": "modeling",
     "difficulty": 5,
     "type": "technical"
@@ -63,6 +147,48 @@
     "type": "technical"
   },
   {
+    "id": "SAMPLE-ml_engineer-metrics-4",
+    "text": "What is ROC-AUC and how is it interpreted?",
+    "topic": "metrics",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-metrics-5",
+    "text": "When would you use F1 score instead of accuracy?",
+    "topic": "metrics",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-metrics-6",
+    "text": "How would you evaluate a regression model?",
+    "topic": "metrics",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-metrics-7",
+    "text": "What is mean average precision (MAP) and where is it used?",
+    "topic": "metrics",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-metrics-8",
+    "text": "How would you track model performance drift over time?",
+    "topic": "metrics",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-metrics-9",
+    "text": "How would you design an online evaluation system for a recommendation model?",
+    "topic": "metrics",
+    "difficulty": 5,
+    "type": "technical"
+  },
+  {
     "id": "SAMPLE-ml_engineer-deployment-1",
     "text": "What is a model inference endpoint?",
     "topic": "deployment",
@@ -79,6 +205,48 @@
   {
     "id": "SAMPLE-ml_engineer-deployment-3",
     "text": "Design a rollback and monitoring plan for model drift.",
+    "topic": "deployment",
+    "difficulty": 5,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-deployment-4",
+    "text": "What is batch inference versus real-time inference?",
+    "topic": "deployment",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-deployment-5",
+    "text": "How would you containerize a model for deployment?",
+    "topic": "deployment",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-deployment-6",
+    "text": "What is model serving and how does it differ from training?",
+    "topic": "deployment",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-deployment-7",
+    "text": "How would you implement canary deployments for a model?",
+    "topic": "deployment",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-deployment-8",
+    "text": "How do you monitor model latency and throughput in production?",
+    "topic": "deployment",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-deployment-9",
+    "text": "How would you design an A/B testing framework for ML models?",
     "topic": "deployment",
     "difficulty": 5,
     "type": "technical"
@@ -102,6 +270,48 @@
     "text": "How would you avoid training-serving skew in a feature pipeline?",
     "topic": "features",
     "difficulty": 5,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-features-4",
+    "text": "What is feature scaling and when is it necessary?",
+    "topic": "features",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-features-5",
+    "text": "How would you encode categorical variables for a model?",
+    "topic": "features",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-features-6",
+    "text": "What is feature selection and why does it matter?",
+    "topic": "features",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-features-7",
+    "text": "How would you create features from raw text data?",
+    "topic": "features",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-features-8",
+    "text": "How would you build a real-time feature pipeline?",
+    "topic": "features",
+    "difficulty": 5,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-ml_engineer-features-9",
+    "text": "How would you monitor feature quality in production?",
+    "topic": "features",
+    "difficulty": 4,
     "type": "technical"
   }
 ]

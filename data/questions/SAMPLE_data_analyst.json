@@ -21,6 +21,48 @@
     "type": "technical"
   },
   {
+    "id": "SAMPLE-data_analyst-sql-4",
+    "text": "What is the difference between INNER JOIN and LEFT JOIN?",
+    "topic": "sql",
+    "difficulty": 1,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-sql-5",
+    "text": "How would you optimize a slow SQL query?",
+    "topic": "sql",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-sql-6",
+    "text": "What are window functions and when would you use them?",
+    "topic": "sql",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-sql-7",
+    "text": "How would you write a query to find the top N products per category?",
+    "topic": "sql",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-sql-8",
+    "text": "What is a CTE and how does it differ from a subquery?",
+    "topic": "sql",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-sql-9",
+    "text": "How would you handle NULL values in SQL aggregations?",
+    "topic": "sql",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
     "id": "SAMPLE-data_analyst-statistics-1",
     "text": "What is the difference between mean and median?",
     "topic": "statistics",
@@ -39,6 +81,48 @@
     "text": "How would you assess bias and uncertainty in an observational study?",
     "topic": "statistics",
     "difficulty": 5,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-statistics-4",
+    "text": "What is p-value and how is it interpreted?",
+    "topic": "statistics",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-statistics-5",
+    "text": "How would you test for statistical significance in an experiment?",
+    "topic": "statistics",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-statistics-6",
+    "text": "What is correlation versus causation?",
+    "topic": "statistics",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-statistics-7",
+    "text": "How would you handle non-normal data in analysis?",
+    "topic": "statistics",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-statistics-8",
+    "text": "What is statistical power and how does it affect sample size?",
+    "topic": "statistics",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-statistics-9",
+    "text": "How would you detect and handle outliers in a dataset?",
+    "topic": "statistics",
+    "difficulty": 3,
     "type": "technical"
   },
   {
@@ -63,6 +147,48 @@
     "type": "technical"
   },
   {
+    "id": "SAMPLE-data_analyst-visualization-4",
+    "text": "What makes a dashboard effective versus cluttered?",
+    "topic": "visualization",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-visualization-5",
+    "text": "How would you choose a color palette for data visualization?",
+    "topic": "visualization",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-visualization-6",
+    "text": "When would you use a bar chart versus a line chart?",
+    "topic": "visualization",
+    "difficulty": 1,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-visualization-7",
+    "text": "How would you visualize hierarchical data?",
+    "topic": "visualization",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-visualization-8",
+    "text": "What are common mistakes in data visualization and how to avoid them?",
+    "topic": "visualization",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-visualization-9",
+    "text": "How would you design an interactive dashboard for executive stakeholders?",
+    "topic": "visualization",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
     "id": "SAMPLE-data_analyst-experiments-1",
     "text": "What is the purpose of a control group?",
     "topic": "experiments",
@@ -84,6 +210,48 @@
     "type": "technical"
   },
   {
+    "id": "SAMPLE-data_analyst-experiments-4",
+    "text": "What is statistical significance in A/B testing?",
+    "topic": "experiments",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-experiments-5",
+    "text": "How would you determine the sample size for an experiment?",
+    "topic": "experiments",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-experiments-6",
+    "text": "What is novelty effect and how does it impact experiment results?",
+    "topic": "experiments",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-experiments-7",
+    "text": "How would you run an A/A test and what would you expect?",
+    "topic": "experiments",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-experiments-8",
+    "text": "How would you handle seasonality in experiment analysis?",
+    "topic": "experiments",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-experiments-9",
+    "text": "How would you decide when to stop an experiment early?",
+    "topic": "experiments",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
     "id": "SAMPLE-data_analyst-data_quality-1",
     "text": "What checks would you perform on a new dataset?",
     "topic": "data_quality",
@@ -100,6 +268,48 @@
   {
     "id": "SAMPLE-data_analyst-data_quality-3",
     "text": "Design an automated data quality monitoring process.",
+    "topic": "data_quality",
+    "difficulty": 5,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-data_quality-4",
+    "text": "What is data profiling and why is it important?",
+    "topic": "data_quality",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-data_quality-5",
+    "text": "How would you validate data freshness and completeness?",
+    "topic": "data_quality",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-data_quality-6",
+    "text": "How would you handle duplicate records in a dataset?",
+    "topic": "data_quality",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-data_quality-7",
+    "text": "What is data lineage and how does it help with quality issues?",
+    "topic": "data_quality",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-data_quality-8",
+    "text": "How would you build data quality alerts for a production pipeline?",
+    "topic": "data_quality",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-data_analyst-data_quality-9",
+    "text": "How would you design a data quality SLA for a data platform?",
     "topic": "data_quality",
     "difficulty": 5,
     "type": "technical"

@@ -131,6 +131,6 @@ export function calculateTargetCount(
   durationMin: number,
   type: InterviewType,
 ): number {
-  const basePerQuestion = type === "system design" ? 15 : 10;
-  return Math.max(3, Math.min(10, Math.floor(durationMin / basePerQuestion)));
+  const basePerQuestion = type === "system design" ? 2 : 1;
+  return Math.max(1, Math.min(45, Math.floor(durationMin / basePerQuestion)));
 }

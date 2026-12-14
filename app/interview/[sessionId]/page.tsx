@@ -101,7 +101,7 @@ export default function Interview({
       });
     }
   }, [sessionId]);
-  const [count, setCount] = useState(3);
+  const [count, setCount] = useState(1);
   const [go, setGo] = useState(false);
   useEffect(() => {
     if (go || !session || session.turnCount > 0 || session.status !== "active")
@@ -114,7 +114,7 @@ export default function Interview({
         }
         return c - 1;
       });
-    }, 1000);
+    }, 700);
     return () => clearInterval(t);
   }, [go, session]);
   const counting =

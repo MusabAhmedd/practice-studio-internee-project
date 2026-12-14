@@ -21,6 +21,48 @@
     "type": "technical"
   },
   {
+    "id": "SAMPLE-full_stack-frontend-4",
+    "text": "Explain the CSS box model and how box-sizing affects layout.",
+    "topic": "frontend",
+    "difficulty": 1,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-frontend-5",
+    "text": "How does React handle state updates and re-renders?",
+    "topic": "frontend",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-frontend-6",
+    "text": "What are React hooks and when would you use useEffect versus useLayoutEffect?",
+    "topic": "frontend",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-frontend-7",
+    "text": "How would you optimize a large list rendering in React?",
+    "topic": "frontend",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-frontend-8",
+    "text": "Explain event delegation and how it works in the browser DOM.",
+    "topic": "frontend",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-frontend-9",
+    "text": "What strategies would you use to make a web application accessible to screen readers?",
+    "topic": "frontend",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
     "id": "SAMPLE-full_stack-backend-1",
     "text": "What is an API endpoint?",
     "topic": "backend",
@@ -39,6 +81,48 @@
     "text": "Design an idempotent endpoint for a payment-like operation.",
     "topic": "backend",
     "difficulty": 5,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-backend-4",
+    "text": "Explain the difference between REST and GraphQL.",
+    "topic": "backend",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-backend-5",
+    "text": "How would you implement authentication and authorization in a REST API?",
+    "topic": "backend",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-backend-6",
+    "text": "What are HTTP status codes and when would you use 401 versus 403?",
+    "topic": "backend",
+    "difficulty": 1,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-backend-7",
+    "text": "How would you design rate limiting for a public API?",
+    "topic": "backend",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-backend-8",
+    "text": "Explain how caching works at the API layer and where to apply it.",
+    "topic": "backend",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-backend-9",
+    "text": "How would you structure error responses from a backend API for frontend consumption?",
+    "topic": "backend",
+    "difficulty": 2,
     "type": "technical"
   },
   {
@@ -63,6 +147,48 @@
     "type": "technical"
   },
   {
+    "id": "SAMPLE-full_stack-database-4",
+    "text": "Explain ACID properties in database transactions.",
+    "topic": "database",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-database-5",
+    "text": "When would you choose NoSQL over a relational database?",
+    "topic": "database",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-database-6",
+    "text": "How does database indexing improve query performance and what are the trade-offs?",
+    "topic": "database",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-database-7",
+    "text": "What is database normalization and when would you denormalize?",
+    "topic": "database",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-database-8",
+    "text": "How would you handle database connection pooling in a web application?",
+    "topic": "database",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-database-9",
+    "text": "Explain read replicas and how they help with scaling read-heavy workloads.",
+    "topic": "database",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
     "id": "SAMPLE-full_stack-security-1",
     "text": "Why should secrets be kept off the client?",
     "topic": "security",
@@ -84,6 +210,48 @@
     "type": "technical"
   },
   {
+    "id": "SAMPLE-full_stack-security-4",
+    "text": "What is CSRF and how do you prevent it?",
+    "topic": "security",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-security-5",
+    "text": "How does HTTPS/TLS protect data in transit?",
+    "topic": "security",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-security-6",
+    "text": "What is the principle of least privilege and how would you apply it?",
+    "topic": "security",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-security-7",
+    "text": "How would you implement secure password storage?",
+    "topic": "security",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-security-8",
+    "text": "What are common OWASP Top 10 vulnerabilities and how do you mitigate them?",
+    "topic": "security",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-security-9",
+    "text": "How would you handle secrets management in a cloud deployment?",
+    "topic": "security",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
     "id": "SAMPLE-full_stack-operations-1",
     "text": "What information would you log when an endpoint fails?",
     "topic": "operations",
@@ -100,6 +268,48 @@
   {
     "id": "SAMPLE-full_stack-operations-3",
     "text": "How would you investigate a production latency regression across services?",
+    "topic": "operations",
+    "difficulty": 5,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-operations-4",
+    "text": "What is a health check endpoint and what should it return?",
+    "topic": "operations",
+    "difficulty": 1,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-operations-5",
+    "text": "How would you set up monitoring and alerting for a web service?",
+    "topic": "operations",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-operations-6",
+    "text": "Explain the difference between logs, metrics, and traces.",
+    "topic": "operations",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-operations-7",
+    "text": "How would you handle a production incident step by step?",
+    "topic": "operations",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-operations-8",
+    "text": "What is a circuit breaker and when would you use one?",
+    "topic": "operations",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-full_stack-operations-9",
+    "text": "How would you design a blue-green deployment strategy?",
     "topic": "operations",
     "difficulty": 5,
     "type": "technical"

@@ -21,6 +21,48 @@
     "type": "technical"
   },
   {
+    "id": "SAMPLE-generative_ai-prompting-4",
+    "text": "What are few-shot prompts and when are they useful?",
+    "topic": "prompting",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-prompting-5",
+    "text": "How would you design a prompt template for structured JSON output?",
+    "topic": "prompting",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-prompting-6",
+    "text": "What techniques reduce hallucination in LLM responses?",
+    "topic": "prompting",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-prompting-7",
+    "text": "How would you chain multiple LLM calls for a complex task?",
+    "topic": "prompting",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-prompting-8",
+    "text": "What is system prompting and how does it differ from user prompting?",
+    "topic": "prompting",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-prompting-9",
+    "text": "How would you test prompt robustness across edge-case inputs?",
+    "topic": "prompting",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
     "id": "SAMPLE-generative_ai-retrieval-1",
     "text": "Explain retrieval-augmented generation and when you would use it.",
     "topic": "retrieval",
@@ -39,6 +81,48 @@
     "text": "Design an evaluation and mitigation strategy for retrieval failures in a large corpus.",
     "topic": "retrieval",
     "difficulty": 5,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-retrieval-4",
+    "text": "What is vector similarity search and how does it work?",
+    "topic": "retrieval",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-retrieval-5",
+    "text": "How would you choose a chunking strategy for RAG?",
+    "topic": "retrieval",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-retrieval-6",
+    "text": "What is hybrid search and when would you use it?",
+    "topic": "retrieval",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-retrieval-7",
+    "text": "How would you evaluate retrieval quality (precision, recall, MRR)?",
+    "topic": "retrieval",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-retrieval-8",
+    "text": "What is re-ranking and how does it improve RAG results?",
+    "topic": "retrieval",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-retrieval-9",
+    "text": "How would you handle out-of-date or stale documents in a RAG pipeline?",
+    "topic": "retrieval",
+    "difficulty": 4,
     "type": "technical"
   },
   {
@@ -63,6 +147,48 @@
     "type": "technical"
   },
   {
+    "id": "SAMPLE-generative_ai-evaluation-4",
+    "text": "What are LLM-as-judge evaluations and what are their limitations?",
+    "topic": "evaluation",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-evaluation-5",
+    "text": "How would you build a golden dataset for LLM evaluation?",
+    "topic": "evaluation",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-evaluation-6",
+    "text": "What metrics would you use to evaluate summarization quality?",
+    "topic": "evaluation",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-evaluation-7",
+    "text": "How would you detect and measure hallucination in generated outputs?",
+    "topic": "evaluation",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-evaluation-8",
+    "text": "How would you set up continuous evaluation for a production LLM app?",
+    "topic": "evaluation",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-evaluation-9",
+    "text": "What is A/B testing for LLM applications and how would you run it?",
+    "topic": "evaluation",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
     "id": "SAMPLE-generative_ai-models-1",
     "text": "What is a token and why does context length matter?",
     "topic": "models",
@@ -84,6 +210,48 @@
     "type": "technical"
   },
   {
+    "id": "SAMPLE-generative_ai-models-4",
+    "text": "What is the difference between a base model and an instruction-tuned model?",
+    "topic": "models",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-models-5",
+    "text": "How does temperature affect LLM output?",
+    "topic": "models",
+    "difficulty": 1,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-models-6",
+    "text": "What is quantization and when would you use it?",
+    "topic": "models",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-models-7",
+    "text": "How would you deploy a large language model for low-latency inference?",
+    "topic": "models",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-models-8",
+    "text": "What is LoRA and how does it enable efficient fine-tuning?",
+    "topic": "models",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-models-9",
+    "text": "How would you compare open-weight versus proprietary models for a product?",
+    "topic": "models",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
     "id": "SAMPLE-generative_ai-safety-1",
     "text": "What are common risks of using an LLM with user data?",
     "topic": "safety",
@@ -102,6 +270,48 @@
     "text": "Describe a layered safety design for a tool-using assistant.",
     "topic": "safety",
     "difficulty": 5,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-safety-4",
+    "text": "What is prompt injection and how can it be mitigated?",
+    "topic": "safety",
+    "difficulty": 2,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-safety-5",
+    "text": "How would you filter harmful content from LLM outputs?",
+    "topic": "safety",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-safety-6",
+    "text": "How would you prevent data exfiltration through a tool-using assistant?",
+    "topic": "safety",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-safety-7",
+    "text": "What is indirect prompt injection and how does it differ from direct?",
+    "topic": "safety",
+    "difficulty": 4,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-safety-8",
+    "text": "How would you implement rate limiting for LLM API usage?",
+    "topic": "safety",
+    "difficulty": 3,
+    "type": "technical"
+  },
+  {
+    "id": "SAMPLE-generative_ai-safety-9",
+    "text": "How would you audit and log LLM interactions for compliance?",
+    "topic": "safety",
+    "difficulty": 4,
     "type": "technical"
   }
 ]
