@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { onAuthStateChanged, signOut, type User } from "firebase/auth";
+import { onAuthStateChanged, type User } from "firebase/auth";
 import {
   addDoc,
   collection,
@@ -15,7 +15,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { firebaseClient } from "@/lib/firebase-client";
 import { setupSchema, type Setup } from "@/lib/schemas";
 import { Header, Footer, Choice, Bars } from "../ui";
-import { ArrowLeft, LogOut, Play, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowLeft, Play, ShieldCheck, Trash2 } from "lucide-react";
 
 type Saved = Setup & { id: string; createdAt: string };
 export default function SetupPage() {
@@ -228,28 +228,9 @@ export default function SetupPage() {
     <>
       <Header />
       <main className="screen">
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            gap: 16,
-            alignItems: "center",
-          }}
-        >
-          <Link className="back" href="/">
-            <ArrowLeft size={15} aria-hidden="true" /> Back to home
-          </Link>
-          <button
-            className="back"
-            onClick={() => {
-              signOut(firebaseClient().auth).catch(() =>
-                setError("Sign out failed."),
-              );
-            }}
-          >
-            <LogOut size={15} aria-hidden="true" /> Sign out
-          </button>
-        </div>
+        <Link className="back" href="/">
+          <ArrowLeft size={15} aria-hidden="true" /> Back to home
+        </Link>
         <div className="screen-heading">
           <h1 className="display">Let&apos;s get you set up.</h1>
           <p>

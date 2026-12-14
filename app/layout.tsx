@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "Practice Interviewer",
   description: "Interview practice, not a hiring assessment.",
 };
-export const viewport: Viewport = { themeColor: "#2438f5" };
+export const viewport: Viewport = { themeColor: "#5b2182" };
 
 export default function RootLayout({
   children,

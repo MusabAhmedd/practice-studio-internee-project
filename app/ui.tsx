@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { Nav } from "./nav";
 
 /* A fixed, deterministic waveform shape so server and client render the same bars. */
 function shape(count: number, seed = 0) {
@@ -37,17 +37,7 @@ export function Header({ tone = "light" }: { tone?: "light" | "cobalt" }) {
           <BrandMark />
           <span>practice.studio</span>
         </Link>
-        <nav className="nav-actions" aria-label="Main navigation">
-          <Link className="nav-link desktop-link" href="/#how-it-works">
-            How it works
-          </Link>
-          <Link className="nav-link" href="/login">
-            Sign in
-          </Link>
-          <Link className="nav-pill" href="/setup">
-            Get started <ArrowUpRight size={14} aria-hidden="true" />
-          </Link>
-        </nav>
+        <Nav />
       </div>
     </header>
   );
@@ -57,7 +47,6 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="page-wrap footer-inner">
-        <span>© Practice Studio, an internship project</span>
         <span>Built for practice, not hiring decisions.</span>
       </div>
     </footer>

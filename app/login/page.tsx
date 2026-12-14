@@ -6,11 +6,35 @@ import {
   signInWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithPopup,
+  sendPasswordResetEmail,
+  onAuthStateChanged,
 } from "firebase/auth";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { firebaseClient } from "@/lib/firebase-client";
 import { Header, Footer, Ribbon } from "../ui";
 import { ArrowLeft, Eye, EyeOff, ShieldCheck } from "lucide-react";
+
+const messages: Record<string, string> = {
+  "auth/user-not-found":
+    "No account exists for this email. Create your account first.",
+  "auth/invalid-credential":
+    "Email or password is incorrect. If you're new here, create your account first.",
+  "auth/wrong-password": "That password is incorrect.",
+  "auth/email-already-in-use":
+    "An account with this email already exists. Sign in instead.",
+  "auth/weak-password": "Choose a stronger password.",
+  "auth/invalid-email": "Enter a valid email address.",
+  "auth/too-many-requests": "Too many attempts. Wait a moment, then try again.",
+  "auth/network-request-failed": "No connection. Check your internet and retry.",
+  "auth/popup-blocked": "Your browser blocked the Google window. Allow pop-ups.",
+  "auth/unauthorized-domain":
+    "Google sign-in isn't enabled for this web address yet.",
+  "auth/account-exists-with-different-credential":
+    "This email uses a different sign-in method.",
+};
+const codeOf = (err: unknown) => (err as { code?: string })?.code ?? "";
+const explain = (err: unknown) =>
+  messages[codeOf(err)] ?? "Something went wrong. Please try again.";
 
 export default function Login() {
   const router = useRouter();
@@ -20,44 +44,63 @@ export default function Login() {
   const [error, setError] = useState("");
   const [register, setRegister] = useState(false);
   const [show, setShow] = useState(false);
+  const [notice, setNotice] = useState("");
+  // Anyone already signed in (or who just signed in) goes straight to setup.
+  useEffect(() => {
+    try {
+      return onAuthStateChanged(firebaseClient().auth, (user) => {
+        if (user) router.replace("/setup");
+      });
+    } catch {
+      // Not configured: the error is shown when the person submits.
+    }
+  }, [router]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     setError("");
+    setNotice("");
     try {
       const { auth } = firebaseClient();
       if (register)
         await createUserWithEmailAndPassword(auth, email.trim(), password);
       else await signInWithEmailAndPassword(auth, email.trim(), password);
-      router.push("/setup");
     } catch (err) {
-      setError(
-        err instanceof Error &&
-          err.message.startsWith("Firebase is not configured")
-          ? err.message
-          : "Sign-in failed. Check your email and password, or the Firebase authentication settings.",
-      );
-    } finally {
+      setError(explain(err));
       setBusy(false);
     }
   }
+  // No busy state here: Firebase is slow (or silent) to report a closed popup,
+  // so the page must stay usable and the button clickable again.
   async function googleLogin() {
-    setBusy(true);
     setError("");
+    setNotice("");
     try {
       await signInWithPopup(firebaseClient().auth, new GoogleAuthProvider());
-      router.push("/setup");
-    } catch {
-      setError(
-        "Google sign-in failed. Verify the provider and authorized domain in Firebase.",
-      );
-    } finally {
-      setBusy(false);
+    } catch (err) {
+      const code = codeOf(err);
+      if (
+        code !== "auth/popup-closed-by-user" &&
+        code !== "auth/cancelled-popup-request"
+      )
+        setError(explain(err));
+    }
+  }
+  async function resetPassword() {
+    setError("");
+    setNotice("");
+    if (!email.trim()) return setError("Enter your email first.");
+    try {
+      await sendPasswordResetEmail(firebaseClient().auth, email.trim());
+      setNotice("If an account exists for that email, a reset link is on its way.");
+    } catch (err) {
+      setError(explain(err));
     }
   }
   function mode(next: boolean) {
     setRegister(next);
     setError("");
+    setNotice("");
   }
   return (
     <>
@@ -75,11 +118,6 @@ export default function Login() {
             </p>
           </div>
           <Ribbon count={90} />
-          <div className="work-note">
-            <b>Work in progress</b>
-            Setup has been tested locally. A simulated interview demo is
-            available locally; live provider integrations remain untested.
-          </div>
         </div>
         <section className="auth-form" aria-labelledby="auth-title">
           <div className="auth-card">
@@ -162,6 +200,12 @@ export default function Login() {
                   {error}
                 </p>
               )}
+              {notice && <p role="status">{notice}</p>}
+              {!register && (
+                <button type="button" className="text-link underline" onClick={resetPassword}>
+                  Forgot password?
+                </button>
+              )}
               <button className="btn btn-cobalt btn-block" disabled={busy}>
                 {busy
                   ? "Please wait…"
@@ -174,7 +218,6 @@ export default function Login() {
             <button
               type="button"
               className="btn btn-line btn-block"
-              disabled={busy}
               onClick={googleLogin}
             >
               Continue with Google
