@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     if (!parsed.success)
       return NextResponse.json({ error: "Invalid setup." }, { status: 400 });
     const demo = process.env.DEMO_MODE === "true";
-    if (!demo && (!process.env.GROQ_API_KEY || !process.env.OPENAI_CHAT_MODEL))
+    if (!demo && (!process.env.GROQ_API_KEY || !process.env.GEMINI_CHAT_MODEL))
       return NextResponse.json(
         { error: "AI provider is not configured." },
         { status: 503 },
