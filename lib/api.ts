@@ -27,7 +27,10 @@ export function apiError(error: unknown) {
       { error: "AI provider is not configured." },
       { status: 503 },
     );
-  if (/\b(?:429|503)\b/.test(message) || /high demand/i.test(message))
+  if (
+    /\b(?:429|503)\b/.test(message) ||
+    /high demand|AI providers unavailable/i.test(message)
+  )
     return NextResponse.json(
       { error: "AI provider is temporarily busy. Please try again." },
       { status: 503 },

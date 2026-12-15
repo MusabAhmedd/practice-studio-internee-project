@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { aggregate, meanScore, validateWithRetry } from "../lib/rubric";
+import {
+  aggregate,
+  firstSuccessful,
+  meanScore,
+  validateWithRetry,
+} from "../lib/rubric";
 import {
   getCloudflareCredentials,
   parseCloudflareResponse,
@@ -105,6 +110,24 @@ test("transient provider errors are retried", async () => {
   );
   assert.equal(calls, 2);
   assert.deepEqual(result, item);
+});
+test("first successful provider wins", async () => {
+  const result = await firstSuccessful([
+    new Promise<string>((resolve) =>
+      setTimeout(() => resolve("slow"), 30),
+    ),
+    Promise.resolve("fast"),
+  ]);
+  assert.equal(result, "fast");
+});
+test("provider race times out", async () => {
+  await assert.rejects(
+    firstSuccessful(
+      [new Promise<string>((resolve) => setTimeout(() => resolve("late"), 30))],
+      5,
+    ),
+    /AI providers unavailable/,
+  );
 });
 test("rejects persistently invalid output after three calls", async () => {
   let calls = 0;

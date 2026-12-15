@@ -2,7 +2,7 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { GoogleGenerativeAI, SchemaType, Schema } from "@google/generative-ai";
-import { validateWithRetry } from "./rubric";
+import { firstSuccessful, validateWithRetry } from "./rubric";
 import {
   getCloudflareCredentials,
   requestCloudflareText,
@@ -182,25 +182,32 @@ export async function evaluateAnswer(
       1000,
     );
 
-  try {
-    return await validateWithRetry(requestGemini);
-  } catch (geminiError) {
-    if (!getCloudflareCredentials()) {
-      throw geminiError;
-    }
-    console.warn(
-      JSON.stringify({
-        event: "evaluation_fallback",
+  const requests = [
+    validateWithRetry(requestGemini).then((result) => ({
+      provider: "gemini",
+      result,
+    })),
+  ];
+  if (getCloudflareCredentials()) {
+    requests.push(
+      validateWithRetry(requestCloudflare).then((result) => ({
         provider: "cloudflare",
-        model: CLOUDFLARE_AI_MODEL,
-        error:
-          geminiError instanceof Error
-            ? geminiError.message
-            : String(geminiError),
-      }),
+        result,
+      })),
     );
-    return validateWithRetry(requestCloudflare);
   }
+  const winner = await firstSuccessful(requests);
+  console.info(
+    JSON.stringify({
+      event: "evaluation_provider",
+      provider: winner.provider,
+      model:
+        winner.provider === "gemini"
+          ? GEMINI_CHAT_MODEL
+          : CLOUDFLARE_AI_MODEL,
+    }),
+  );
+  return winner.result;
 }
 
 export async function generateFollowUpQuestion(
@@ -224,7 +231,7 @@ Generate ONE concise follow-up question that:
 
 Return only a JSON object with a "question" field.`;
 
-  try {
+  const requestGeminiFollowUp = async () => {
     const model = getGenAI().getGenerativeModel({
       model: GEMINI_CHAT_MODEL,
       generationConfig: {
@@ -254,40 +261,31 @@ Return only a JSON object with a "question" field.`;
     const content = result.response.text();
     const parsed = JSON.parse(content);
     return parsed.question ?? null;
-  } catch (geminiError) {
-    if (!getCloudflareCredentials()) {
-      console.warn(
-        JSON.stringify({
-          event: "follow_up_error",
-          error:
-            geminiError instanceof Error
-              ? geminiError.message
-              : String(geminiError),
-        }),
-      );
-      return null;
-    }
-    try {
-      const content = await requestCloudflareText(
+  };
+  const requests = [requestGeminiFollowUp()];
+  if (getCloudflareCredentials()) {
+    requests.push(
+      requestCloudflareText(
         `${systemPrompt}\n\nPrevious input:\n${JSON.stringify({
           previousQuestion,
           previousAnswer,
         })}\n\nReturn only a JSON object with a "question" field.`,
         200,
-      );
-      const parsed = JSON.parse(content);
-      return parsed.question ?? null;
-    } catch (cloudflareError) {
-      console.warn(
-        JSON.stringify({
-          event: "follow_up_fallback_error",
-          error:
-            cloudflareError instanceof Error
-              ? cloudflareError.message
-              : String(cloudflareError),
-        }),
-      );
-      return null;
-    }
+      ).then((content) => {
+        const parsed = JSON.parse(content);
+        return parsed.question ?? null;
+      }),
+    );
+  }
+  try {
+    return await firstSuccessful(requests);
+  } catch (error) {
+    console.warn(
+      JSON.stringify({
+        event: "follow_up_error",
+        error: error instanceof Error ? error.message : String(error),
+      }),
+    );
+    return null;
   }
 }

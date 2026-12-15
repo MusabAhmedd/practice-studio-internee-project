@@ -33,6 +33,28 @@ function isRetryableProviderError(error: unknown): boolean {
     /high demand|temporarily unavailable|rate limit|overloaded/i.test(message)
   );
 }
+export async function firstSuccessful<T>(
+  requests: Promise<T>[],
+  timeoutMs = 10000,
+): Promise<T> {
+  const timed = requests.map((request) => {
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<never>((_, reject) => {
+      timeoutId = setTimeout(
+        () => reject(new Error("AI provider timed out")),
+        timeoutMs,
+      );
+    });
+    return Promise.race([request, timeout]).finally(() => {
+      if (timeoutId) clearTimeout(timeoutId);
+    });
+  });
+  try {
+    return await Promise.any(timed);
+  } catch {
+    throw new Error("AI providers unavailable");
+  }
+}
 /** Three attempts total; the caller provides the model transport. */
 export async function validateWithRetry(
   request: (attempt: number) => Promise<string>,
