@@ -102,18 +102,17 @@ User → VoiceInput Component → POST /api/transcribe
 
 ### lib/engine.ts - Deterministic Interview Policy
 
-- `InterviewState`: turns, timeLeftSec, topicsCovered, lastScore, targetCount, seniority, topics, type, jdText
+- `InterviewState`: turns, timeLeftSec, topicsCovered, lastScore, targetCount, seniority, topics, jdText
 - `Decision`: action (open/follow_up/new_topic/probe_or_clarify/clarify/close), difficulty, topic, reason
 - `nextQuestion(state)`: Pure function determining next action
-- `calculateTargetCount(durationMin, type)`: Questions based on time and type
+- `calculateTargetCount(durationMin)`: Questions based on time
 
 ### lib/question-bank.ts - Question Selection
 
 - Four role-specific banks (Generative AI, ML, Data Analyst, Full-Stack)
-- 15 questions per role, difficulties 1-5, typed by interview type
-- `chooseQuestion(bank, decision, usedIds, interviewType)`: Nearest difficulty fallback
-- `filterByType(bank, type)`: Type-aware filtering
-- `getAvailableTopics(bank, type)`: Topic discovery
+- 45 questions per role, difficulties 1-5
+- `chooseQuestion(bank, decision, usedIds)`: Nearest difficulty fallback
+- `getAvailableTopics(bank)`: Topic discovery
 
 ### lib/openai.ts - Groq Integration
 

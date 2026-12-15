@@ -8,7 +8,6 @@ export const setupSchema = z.object({
     "Full-Stack Engineer",
   ]),
   seniority: z.enum(["junior", "mid", "senior"]),
-  type: z.enum(["technical", "behavioral", "system design", "mixed"]),
   durationMin: z.coerce.number().int().min(5).max(60),
   jdText: z.string().trim().max(10000).optional(),
 });

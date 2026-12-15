@@ -18,7 +18,6 @@ function deduplicateAndRank(items: string[], max: number): string[] {
 function generatePersonalizedPlan(
   weaknesses: string[],
   role: string,
-  type: string,
 ): string[] {
   const basePlan = [
     `Review your ${role} interview questions and mark the topics to revisit.`,
@@ -33,13 +32,6 @@ function generatePersonalizedPlan(
     const topWeakness = weaknesses[0];
     basePlan[1] = `Focus on "${topWeakness}" - study this concept deeply and practice explaining it.`;
     basePlan[3] = `Create a cheat sheet for "${topWeakness}" with key concepts and examples.`;
-  }
-  if (type === "behavioral") {
-    basePlan[2] =
-      "Practice behavioral answers using STAR (Situation, Task, Action, Result) format.";
-  } else if (type === "system design") {
-    basePlan[2] =
-      "Practice system design by drawing architectures and explaining trade-offs aloud.";
   }
   return basePlan;
 }
@@ -110,7 +102,6 @@ export async function POST(request: Request) {
     const practicePlan = generatePersonalizedPlan(
       improvements,
       session.role,
-      session.type,
     );
     await ref.update({ overall, subscores, status: "completed" });
     return NextResponse.json({
@@ -123,7 +114,6 @@ export async function POST(request: Request) {
       demo: session.demo,
       role: session.role,
       startedAt: session.startedAt,
-      type: session.type,
       answeredCount: answeredEvaluations.length,
       skippedCount: evaluations.length - answeredEvaluations.length,
     });

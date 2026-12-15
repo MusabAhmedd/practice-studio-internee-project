@@ -86,7 +86,6 @@ export async function evaluateAnswer(
   answer: string,
   role?: string,
   seniority?: string,
-  type?: string,
   jdText?: string,
 ): Promise<Evaluation> {
   const systemPrompt = await readFile(
@@ -97,7 +96,6 @@ export async function evaluateAnswer(
   const contextParts = [];
   if (role) contextParts.push(`Role: ${role}`);
   if (seniority) contextParts.push(`Seniority: ${seniority}`);
-  if (type) contextParts.push(`Interview type: ${type}`);
   if (jdText)
     contextParts.push(`Job description context: ${jdText.slice(0, 2000)}`);
   const context =
@@ -164,19 +162,18 @@ export async function generateFollowUpQuestion(
   previousAnswer: string,
   role: string,
   seniority: string,
-  type: string,
   jdText?: string,
 ): Promise<string | null> {
   if (!GEMINI_API_KEY) return null;
 
   const systemPrompt = `You are an interview assistant generating a relevant follow-up question.
-The interview is for a ${role} (${seniority} level), type: ${type}.
+The interview is for a ${role} (${seniority} level).
 ${jdText ? `Job description context: ${jdText.slice(0, 1500)}` : ""}
 
 Generate ONE concise follow-up question that:
 - Directly relates to the candidate's previous answer
 - Probes deeper into technical details, trade-offs, or reasoning
-- Stays within the role and interview type scope
+- Stays within the role scope
 - Is clear, specific, and answerable in 2-3 minutes
 - Does NOT repeat the previous question
 - Does NOT introduce unrelated topics

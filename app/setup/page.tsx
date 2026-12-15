@@ -29,7 +29,6 @@ export default function SetupPage() {
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [role, setRole] = useState("Generative AI Engineer");
   const [seniority, setSeniority] = useState("junior");
-  const [type, setType] = useState("technical");
   const [durationMin, setDuration] = useState("15");
   const [jdText, setJd] = useState("");
   async function load(uid: string) {
@@ -84,7 +83,6 @@ export default function SetupPage() {
     const parsed = setupSchema.safeParse({
       role,
       seniority,
-      type,
       durationMin,
       jdText,
     });
@@ -263,13 +261,6 @@ export default function SetupPage() {
               onChange={setSeniority}
               options={["junior", "mid", "senior"]}
             />
-            <Choice
-              label="Interview type"
-              cols={4}
-              value={type}
-              onChange={setType}
-              options={["technical", "behavioral", "system design", "mixed"]}
-            />
             <div>
               <Choice
                 label="Length"
@@ -363,10 +354,6 @@ export default function SetupPage() {
                 <dd>{seniority}</dd>
               </div>
               <div>
-                <dt>Type</dt>
-                <dd>{type}</dd>
-              </div>
-              <div>
                 <dt>Length</dt>
                 <dd>
                   {durationMin || "–"}
@@ -400,7 +387,6 @@ export default function SetupPage() {
                     <strong>{s.role}</strong>
                     <div className="saved-tags">
                       <span className="tag">{s.seniority}</span>
-                      <span className="tag">{s.type}</span>
                       <span className="tag">
                         {s.durationMin}
                         <span className="sfx"> min</span>

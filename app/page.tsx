@@ -54,14 +54,12 @@ export default function Home() {
                 <div>
                   <h3>Choose your practice</h3>
                   <p>
-                    Pick a role, seniority, interview type, and a length that
-                    fits your day.
+                    Pick a role, seniority, and a length that fits your day.
                   </p>
                 </div>
                 <div className="step-art">
                   <span className="pill on">Generative AI</span>
                   <span className="pill">Mid-level</span>
-                  <span className="pill">Technical</span>
                 </div>
               </li>
               <li className="step">

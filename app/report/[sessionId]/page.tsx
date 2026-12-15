@@ -27,7 +27,6 @@ type Report = {
   }[];
   demo: boolean;
   role: string;
-  type: string;
   startedAt: string;
   answeredCount: number;
   skippedCount: number;
@@ -178,7 +177,6 @@ export default function ReportPage({
                         </span>
                       )}
                       <span className="chip">{report.role}</span>
-                      <span className="chip">{report.type}</span>
                     </div>
                     <p className="r-note">
                       Practice only, not a hiring assessment.

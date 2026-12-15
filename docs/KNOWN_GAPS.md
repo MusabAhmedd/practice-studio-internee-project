@@ -11,7 +11,7 @@ This document tracks the gap between current implementation and a production-rea
 ### Core Functionality
 
 - [x] User authentication (email/password, Google OAuth)
-- [x] Interview setup with role, seniority, type, duration, job description
+- [x] Interview setup with role, seniority, duration, job description
 - [x] Saved configurations (separate from sessions, full CRUD)
 - [x] Interview session lifecycle (created → active → completed/expired/cancelled)
 - [x] Text answer submission with server-authoritative state
@@ -19,7 +19,6 @@ This document tracks the gap between current implementation and a production-rea
 - [x] Server-enforced timer with client display
 - [x] Deterministic adaptive engine with difficulty adjustment
 - [x] AI-generated contextual follow-up questions
-- [x] Interview type support (technical, behavioral, system design, mixed)
 - [x] Job description personalization in evaluation context
 - [x] Real Groq AI evaluation with structured output
 - [x] Voice recording with Groq Whisper transcription

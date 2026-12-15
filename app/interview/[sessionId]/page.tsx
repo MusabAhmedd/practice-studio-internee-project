@@ -35,7 +35,6 @@ type Turn = {
 };
 type Session = {
   role: string;
-  type: string;
   status: string;
   startedAt: string;
   durationMin: number;
@@ -215,7 +214,6 @@ export default function Interview({
         {session && (
           <>
             <strong>{session.role}</strong>
-            <span className="tag">{session.type}</span>
             {session.demo && <span className="tag sfx">Sample demo</span>}
           </>
         )}

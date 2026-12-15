@@ -3,16 +3,13 @@ import ml from "@/data/questions/SAMPLE_ml_engineer.json";
 import data from "@/data/questions/SAMPLE_data_analyst.json";
 import fullstack from "@/data/questions/SAMPLE_full_stack.json";
 import { z } from "zod";
-import type { Decision, Question, InterviewType } from "./engine";
+import type { Decision, Question } from "./engine";
 
 const schema = z.object({
   id: z.string().min(1),
   text: z.string().min(1),
   topic: z.string().min(1),
   difficulty: z.number().int().min(1).max(5),
-  type: z
-    .enum(["technical", "behavioral", "system design", "mixed"])
-    .optional(),
 });
 const banks: Record<string, Question[]> = {
   "Generative AI Engineer": z.array(schema).parse(ai),
@@ -26,30 +23,20 @@ export function getBank(role: string): Question[] {
   return bank.map((q) => ({ ...q }));
 }
 
-export function filterByType(
-  bank: Question[],
-  type: InterviewType,
-): Question[] {
-  if (type === "mixed") return bank;
-  return bank.filter((q) => !q.type || q.type === type);
-}
-
 /** Select an unused sample; nearest difficulty is a fallback if the exact level is exhausted. */
 export function chooseQuestion(
   bank: Question[],
   decision: Decision,
   usedIds: string[],
-  interviewType: InterviewType = "mixed",
 ): Question | null {
   if (decision.action === "close") return null;
 
-  const typeFiltered = filterByType(bank, interviewType);
-  const candidates = typeFiltered.filter(
+  const candidates = bank.filter(
     (q) => q.topic === decision.topic && !usedIds.includes(q.id),
   );
 
   if (candidates.length === 0) {
-    const fallback = typeFiltered.filter((q) => !usedIds.includes(q.id));
+    const fallback = bank.filter((q) => !usedIds.includes(q.id));
     if (fallback.length === 0) return null;
     return fallback.sort(
       (a, b) =>
@@ -67,10 +54,6 @@ export function chooseQuestion(
   )[0];
 }
 
-export function getAvailableTopics(
-  bank: Question[],
-  interviewType: InterviewType,
-): string[] {
-  const typeFiltered = filterByType(bank, interviewType);
-  return [...new Set(typeFiltered.map((q) => q.topic))];
+export function getAvailableTopics(bank: Question[]): string[] {
+  return [...new Set(bank.map((q) => q.topic))];
 }

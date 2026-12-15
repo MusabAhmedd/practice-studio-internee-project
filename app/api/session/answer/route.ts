@@ -67,7 +67,6 @@ export async function POST(request: Request) {
                 parsed.data.answerText,
                 session.role,
                 session.seniority,
-                session.type,
                 session.jdText,
               ),
         );
@@ -86,7 +85,7 @@ export async function POST(request: Request) {
       createdAt: new Date().toISOString(),
     };
     const bank = getBank(session.role);
-    const topics = getAvailableTopics(bank, session.type);
+    const topics = getAvailableTopics(bank);
     const all = [...previous, turn];
     const stateTurns = all.map((t) => ({
       question: t.question as Question,
@@ -106,14 +105,12 @@ export async function POST(request: Request) {
       targetCount: session.targetCount,
       seniority: session.seniority,
       topics,
-      type: session.type,
       jdText: session.jdText,
     });
     let next = chooseQuestion(
       bank,
       decision,
       all.map((t) => t.question.id as string),
-      session.type,
     );
     if (decision.action === "follow_up" && !session.demo) {
       const followUp = await generateFollowUpQuestion(
@@ -121,7 +118,6 @@ export async function POST(request: Request) {
         parsed.data.answerText,
         session.role,
         session.seniority,
-        session.type,
         session.jdText,
       );
       if (followUp) {

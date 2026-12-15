@@ -56,7 +56,6 @@ This script walks through a complete demonstration of Practice Studio for an int
 
 - "Four software engineering roles with tailored question banks"
 - "Three seniority levels affect starting difficulty"
-- "Four interview types change evaluation criteria"
 - "Optional job description personalizes questions"
 - "Configurations saved to Firestore, separate from interview sessions"
 
@@ -64,17 +63,16 @@ This script walks through a complete demonstration of Practice Studio for an int
 
 1. **Role**: Select "Generative AI Engineer"
 2. **Seniority**: Select "mid"
-3. **Interview type**: Select "technical"
-4. **Duration**: Enter "15" minutes
-5. **Job description**: Paste:
+3. **Duration**: Enter "15" minutes
+4. **Job description**: Paste:
    ```
    We're looking for a Generative AI Engineer to build RAG systems
    and LLM-powered applications. Experience with vector databases,
    prompt engineering, and model evaluation required.
    ```
-6. Click **"Save configuration"**
-7. Verify success message and config appears in "Saved configurations"
-8. Click **"Start practice"** on the saved config (or the form button)
+5. Click **"Save configuration"**
+6. Verify success message and config appears in "Saved configurations"
+7. Click **"Start practice"** on the saved config (or the form button)
 
 ---
 
@@ -92,7 +90,7 @@ This script walks through a complete demonstration of Practice Studio for an int
 
 **Actions**:
 
-1. **Observe**: Header shows "PRACTICE SESSION", role, type, question count, timer
+1. **Observe**: Header shows "PRACTICE SESSION", role, seniority, question count, timer
 2. **Question 1**: Read aloud, then answer:
    ```
    I would evaluate a RAG system by separating retrieval quality

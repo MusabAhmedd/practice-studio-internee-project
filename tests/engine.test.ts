@@ -13,7 +13,6 @@ const base: InterviewState = {
   targetCount: 5,
   seniority: "mid",
   topics: ["a", "b", "c"],
-  type: "technical",
   jdText: "",
 };
 test("first question has seniority-based difficulty", () => {

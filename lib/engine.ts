@@ -1,13 +1,10 @@
 export type Seniority = "junior" | "mid" | "senior";
-export type InterviewType =
-  "technical" | "behavioral" | "system design" | "mixed";
 
 export type Question = {
   id: string;
   text: string;
   topic: string;
   difficulty: number;
-  type?: InterviewType;
 };
 
 export type Turn = {
@@ -24,7 +21,6 @@ export type InterviewState = {
   targetCount: number;
   seniority: Seniority;
   topics: string[];
-  type: InterviewType;
   jdText?: string;
 };
 
@@ -127,10 +123,6 @@ function getNextTopic(state: InterviewState, currentTopic: string): string {
   return other ?? currentTopic;
 }
 
-export function calculateTargetCount(
-  durationMin: number,
-  type: InterviewType,
-): number {
-  const basePerQuestion = type === "system design" ? 2 : 1;
-  return Math.max(1, Math.min(45, Math.floor(durationMin / basePerQuestion)));
+export function calculateTargetCount(durationMin: number): number {
+  return Math.max(1, Math.min(45, Math.floor(durationMin)));
 }

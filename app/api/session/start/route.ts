@@ -44,16 +44,13 @@ export async function POST(request: Request) {
         { status: 503 },
       );
     const bank = getBank(parsed.data.role);
-    const topics = getAvailableTopics(bank, parsed.data.type);
+    const topics = getAvailableTopics(bank);
     if (topics.length === 0)
       return NextResponse.json(
-        { error: "No questions available for this interview type." },
+        { error: "No questions available for this role." },
         { status: 400 },
       );
-    const targetCount = calculateTargetCount(
-      parsed.data.durationMin,
-      parsed.data.type,
-    );
+    const targetCount = calculateTargetCount(parsed.data.durationMin);
     const decision = nextQuestion({
       turns: [],
       timeLeftSec: parsed.data.durationMin * 60,
@@ -62,10 +59,9 @@ export async function POST(request: Request) {
       targetCount,
       seniority: parsed.data.seniority,
       topics,
-      type: parsed.data.type,
       jdText: parsed.data.jdText,
     });
-    const firstQuestion = chooseQuestion(bank, decision, [], parsed.data.type);
+    const firstQuestion = chooseQuestion(bank, decision, []);
     if (!firstQuestion) throw new Error("No question available");
     const { db } = adminServices();
     const ref = db.collection("sessions").doc();
