@@ -21,9 +21,20 @@ export async function limited(uid: string) {
 export function apiError(error: unknown) {
   if (error instanceof Error && error.message === "UNAUTHORIZED")
     return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+  const message = error instanceof Error ? error.message : "";
+  if (message === "Gemini API key is not configured")
+    return NextResponse.json(
+      { error: "AI provider is not configured." },
+      { status: 503 },
+    );
+  if (/\b(?:429|503)\b/.test(message) || /high demand/i.test(message))
+    return NextResponse.json(
+      { error: "AI provider is temporarily busy. Please try again." },
+      { status: 503 },
+    );
   console.error(
     "API request failed",
-    error instanceof Error ? error.name : "unknown",
+    error instanceof Error ? error.message : "unknown",
   );
   return NextResponse.json(
     { error: "Unable to complete the request. Please try again." },

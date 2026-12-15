@@ -40,6 +40,22 @@ test("malformed JSON is retried and validated", async () => {
   assert.equal(calls, 2);
   assert.deepEqual(result, item);
 });
+test("transient provider errors are retried", async () => {
+  let calls = 0;
+  const result = await validateWithRetry(
+    async () => {
+      calls++;
+      if (calls === 1)
+        throw new Error(
+          "[GoogleGenerativeAI Error]: [503 Service Unavailable] This model is currently experiencing high demand.",
+        );
+      return JSON.stringify(item);
+    },
+    async () => {},
+  );
+  assert.equal(calls, 2);
+  assert.deepEqual(result, item);
+});
 test("rejects persistently invalid output after three calls", async () => {
   let calls = 0;
   await assert.rejects(

@@ -26,6 +26,13 @@ export function aggregate(evaluations: Evaluation[]) {
     subscores,
   };
 }
+function isRetryableProviderError(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error);
+  return (
+    /\b(?:429|500|502|503|504)\b/.test(message) ||
+    /high demand|temporarily unavailable|rate limit|overloaded/i.test(message)
+  );
+}
 /** Three attempts total; the caller provides the model transport. */
 export async function validateWithRetry(
   request: (attempt: number) => Promise<string>,
@@ -33,7 +40,16 @@ export async function validateWithRetry(
     new Promise((resolve) => setTimeout(resolve, ms)),
 ): Promise<Evaluation> {
   for (let attempt = 0; attempt < 3; attempt++) {
-    const raw = await request(attempt);
+    let raw: string;
+    try {
+      raw = await request(attempt);
+    } catch (error) {
+      if (isRetryableProviderError(error) && attempt < 2) {
+        await delay(250 * 2 ** attempt);
+        continue;
+      }
+      throw error;
+    }
     try {
       return evaluationSchema.parse(JSON.parse(raw));
     } catch {
