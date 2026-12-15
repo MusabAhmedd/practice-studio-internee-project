@@ -8,6 +8,7 @@ import {
   getBank,
   getAvailableTopics,
 } from "@/lib/question-bank";
+import { getCloudflareCredentials } from "@/lib/cloudflare-ai";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   try {
@@ -38,10 +39,11 @@ export async function POST(request: Request) {
     if (!parsed.success)
       return NextResponse.json({ error: "Invalid setup." }, { status: 400 });
     const demo = process.env.DEMO_MODE === "true";
-    if (
-      !demo &&
-      (!process.env.GEMINI_API_KEY || !process.env.GEMINI_CHAT_MODEL)
-    )
+    const hasGemini =
+      Boolean(process.env.GEMINI_API_KEY) &&
+      Boolean(process.env.GEMINI_CHAT_MODEL);
+    const hasCloudflare = Boolean(getCloudflareCredentials());
+    if (!demo && !hasGemini && !hasCloudflare)
       return NextResponse.json(
         { error: "AI provider is not configured." },
         { status: 503 },

@@ -1,6 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { aggregate, meanScore, validateWithRetry } from "../lib/rubric";
+import {
+  getCloudflareCredentials,
+  parseCloudflareResponse,
+} from "../lib/cloudflare-ai";
 import { evaluationSchema } from "../lib/schemas";
 const item = {
   scores: { correctness: 8, depth: 6, clarity: 7, structure: 5, relevance: 9 },
@@ -27,6 +31,52 @@ test("scores and output are schema validated", () => {
     evaluationSchema.safeParse({ ...item, extra: 1 }).success,
     false,
   );
+});
+test("Cloudflare responses are normalized", () => {
+  assert.equal(
+    parseCloudflareResponse({
+      success: true,
+      result: { response: '```json\n{"ok":true}\n```' },
+    }),
+    '{"ok":true}',
+  );
+  assert.equal(
+    parseCloudflareResponse({
+      success: true,
+      result: { response: { ok: true } },
+    }),
+    '{"ok":true}',
+  );
+  assert.throws(
+    () =>
+      parseCloudflareResponse({
+        success: false,
+        errors: [{ message: "Unavailable" }],
+      }),
+    /Unavailable/,
+  );
+});
+test("Cloudflare credential aliases are accepted", () => {
+  const priorCorrect = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const priorToken = process.env.CLOUDFLARE_API_TOKEN;
+  const priorLegacy = process.env.CLOUDFARE_ACCOUNT_ID;
+  const priorLegacyToken = process.env.CLOUDFARE_API_TOKEN;
+  delete process.env.CLOUDFLARE_ACCOUNT_ID;
+  delete process.env.CLOUDFLARE_API_TOKEN;
+  process.env.CLOUDFARE_ACCOUNT_ID = "account";
+  process.env.CLOUDFARE_API_TOKEN = "token";
+  assert.deepEqual(getCloudflareCredentials(), {
+    accountId: "account",
+    apiToken: "token",
+  });
+  if (priorCorrect === undefined) delete process.env.CLOUDFLARE_ACCOUNT_ID;
+  else process.env.CLOUDFLARE_ACCOUNT_ID = priorCorrect;
+  if (priorToken === undefined) delete process.env.CLOUDFLARE_API_TOKEN;
+  else process.env.CLOUDFLARE_API_TOKEN = priorToken;
+  if (priorLegacy === undefined) delete process.env.CLOUDFARE_ACCOUNT_ID;
+  else process.env.CLOUDFARE_ACCOUNT_ID = priorLegacy;
+  if (priorLegacyToken === undefined) delete process.env.CLOUDFARE_API_TOKEN;
+  else process.env.CLOUDFARE_API_TOKEN = priorLegacyToken;
 });
 test("malformed JSON is retried and validated", async () => {
   let calls = 0;

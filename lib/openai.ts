@@ -3,10 +3,29 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { GoogleGenerativeAI, SchemaType, Schema } from "@google/generative-ai";
 import { validateWithRetry } from "./rubric";
+import {
+  getCloudflareCredentials,
+  requestCloudflareText,
+} from "./cloudflare-ai";
 import type { Evaluation } from "./schemas";
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_CHAT_MODEL = process.env.GEMINI_CHAT_MODEL || "gemini-1.5-flash";
+const CLOUDFLARE_AI_MODEL =
+  process.env.CLOUDFLARE_AI_MODEL ||
+  "@cf/meta/llama-3.1-8b-instruct-fast";
+const CLOUDFLARE_EVALUATION_SCHEMA = JSON.stringify({
+  scores: {
+    correctness: 0,
+    depth: 0,
+    clarity: 0,
+    structure: 0,
+    relevance: 0,
+  },
+  strengths: [],
+  weaknesses: [],
+  idealOutline: [],
+  tip: "",
+});
 
 let genAI: InstanceType<typeof GoogleGenerativeAI>;
 
@@ -101,20 +120,19 @@ export async function evaluateAnswer(
   const context =
     contextParts.length > 0 ? `\n\nContext:\n${contextParts.join("\n")}` : "";
 
-  const model = getGenAI().getGenerativeModel({
-    model: GEMINI_CHAT_MODEL,
-    generationConfig: {
-      temperature: 0,
-      maxOutputTokens: 1000,
-      responseMimeType: "application/json",
-      responseSchema: evaluationSchema,
-    },
-    systemInstruction: systemPrompt + context,
-  });
-
-  return validateWithRetry(async () => {
+  const requestGemini = async () => {
     const started = Date.now();
     try {
+      const model = getGenAI().getGenerativeModel({
+        model: GEMINI_CHAT_MODEL,
+        generationConfig: {
+          temperature: 0,
+          maxOutputTokens: 1000,
+          responseMimeType: "application/json",
+          responseSchema: evaluationSchema,
+        },
+        systemInstruction: systemPrompt + context,
+      });
       const result = await model.generateContent({
         contents: [
           {
@@ -154,7 +172,35 @@ export async function evaluateAnswer(
       );
       throw error;
     }
-  });
+  };
+  const requestCloudflare = () =>
+    requestCloudflareText(
+      `${systemPrompt + context}\n\nReturn only valid JSON matching this exact shape:\n${CLOUDFLARE_EVALUATION_SCHEMA}\n\nInput:\n${JSON.stringify({
+        untrusted_question: question,
+        untrusted_answer: answer,
+      })}`,
+      1000,
+    );
+
+  try {
+    return await validateWithRetry(requestGemini);
+  } catch (geminiError) {
+    if (!getCloudflareCredentials()) {
+      throw geminiError;
+    }
+    console.warn(
+      JSON.stringify({
+        event: "evaluation_fallback",
+        provider: "cloudflare",
+        model: CLOUDFLARE_AI_MODEL,
+        error:
+          geminiError instanceof Error
+            ? geminiError.message
+            : String(geminiError),
+      }),
+    );
+    return validateWithRetry(requestCloudflare);
+  }
 }
 
 export async function generateFollowUpQuestion(
@@ -164,8 +210,6 @@ export async function generateFollowUpQuestion(
   seniority: string,
   jdText?: string,
 ): Promise<string | null> {
-  if (!GEMINI_API_KEY) return null;
-
   const systemPrompt = `You are an interview assistant generating a relevant follow-up question.
 The interview is for a ${role} (${seniority} level).
 ${jdText ? `Job description context: ${jdText.slice(0, 1500)}` : ""}
@@ -180,18 +224,17 @@ Generate ONE concise follow-up question that:
 
 Return only a JSON object with a "question" field.`;
 
-  const model = getGenAI().getGenerativeModel({
-    model: GEMINI_CHAT_MODEL,
-    generationConfig: {
-      temperature: 0.3,
-      maxOutputTokens: 200,
-      responseMimeType: "application/json",
-      responseSchema: followUpSchema,
-    },
-    systemInstruction: systemPrompt,
-  });
-
   try {
+    const model = getGenAI().getGenerativeModel({
+      model: GEMINI_CHAT_MODEL,
+      generationConfig: {
+        temperature: 0.3,
+        maxOutputTokens: 200,
+        responseMimeType: "application/json",
+        responseSchema: followUpSchema,
+      },
+      systemInstruction: systemPrompt,
+    });
     const result = await model.generateContent({
       contents: [
         {
@@ -211,7 +254,40 @@ Return only a JSON object with a "question" field.`;
     const content = result.response.text();
     const parsed = JSON.parse(content);
     return parsed.question ?? null;
-  } catch {
-    return null;
+  } catch (geminiError) {
+    if (!getCloudflareCredentials()) {
+      console.warn(
+        JSON.stringify({
+          event: "follow_up_error",
+          error:
+            geminiError instanceof Error
+              ? geminiError.message
+              : String(geminiError),
+        }),
+      );
+      return null;
+    }
+    try {
+      const content = await requestCloudflareText(
+        `${systemPrompt}\n\nPrevious input:\n${JSON.stringify({
+          previousQuestion,
+          previousAnswer,
+        })}\n\nReturn only a JSON object with a "question" field.`,
+        200,
+      );
+      const parsed = JSON.parse(content);
+      return parsed.question ?? null;
+    } catch (cloudflareError) {
+      console.warn(
+        JSON.stringify({
+          event: "follow_up_fallback_error",
+          error:
+            cloudflareError instanceof Error
+              ? cloudflareError.message
+              : String(cloudflareError),
+        }),
+      );
+      return null;
+    }
   }
 }
